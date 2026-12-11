@@ -1,0 +1,31 @@
+
+name: Extract MAMADGRAM
+
+on:
+  workflow_dispatch:
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Extract ZIP
+        run: |
+          mkdir -p extracted
+          unzip -o MAMADGRAM-full.zip -d extracted
+          find extracted -maxdepth 2 -type f | head -100
+
+      - name: Commit extracted files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp -r extracted/. .
+          rm -rf extracted
+          git add .
+          git commit -m "Extract MAMADGRAM project" || echo "No changes"
+          git push
