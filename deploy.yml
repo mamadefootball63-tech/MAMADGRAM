@@ -20,6 +20,10 @@ jobs:
   build:
     runs-on: ubuntu-latest
 
+    defaults:
+      run:
+        working-directory: MAMADGRAM-full
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -30,11 +34,18 @@ jobs:
           node-version: 20
 
       - name: Install dependencies
-        working-directory: MAMADGRAM-full
-        run: npm install
+        run: npm install --legacy-peer-deps
+
+      - name: Install Expo web dependencies
+        run: npx expo install react-dom react-native-web @expo/metro-runtime expo-asset expo-router expo-linking expo-constants react-native-safe-area-context react-native-screens
+
+      - name: Install query-string
+        run: npm install query-string
+
+      - name: Check Expo
+        run: npx expo install --check
 
       - name: Build website
-        working-directory: MAMADGRAM-full
         run: npx expo export --platform web
 
       - name: Upload website
@@ -43,12 +54,11 @@ jobs:
           path: MAMADGRAM-full/dist
 
   deploy:
+    runs-on: ubuntu-latest
+    needs: build
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-
-    runs-on: ubuntu-latest
-    needs: build
 
     steps:
       - name: Deploy
