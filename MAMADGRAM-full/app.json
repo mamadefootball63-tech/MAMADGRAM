@@ -1,3 +1,4 @@
+
 {
   "expo": {
     "name": "MAMADGRAM",
@@ -7,6 +8,13 @@
     "orientation": "portrait",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
+    "experiments": {
+      "baseUrl": "/MAMADGRAM"
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "static"
+    },
     "ios": {
       "supportsTablet": true
     },
