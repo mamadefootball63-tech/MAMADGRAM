@@ -1,0 +1,3 @@
+import * as Notifications from 'expo-notifications'; import * as Device from 'expo-device'; import Constants from 'expo-constants';
+export async function registerPushToken(){if(!Device.isDevice)return null;const {status:old}=await Notifications.getPermissionsAsync();let status=old;if(status!=='granted')status=(await Notifications.requestPermissionsAsync()).status;if(status!=='granted')return null;const projectId=Constants.expoConfig?.extra?.eas?.projectId;const token=await Notifications.getExpoPushTokenAsync(projectId?{projectId}:undefined);return token.data;}
+// Send this token to your authenticated backend. Push delivery requires a trusted server-side sender.

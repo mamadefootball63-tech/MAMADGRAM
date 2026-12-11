@@ -1,0 +1,26 @@
+{
+  "expo": {
+    "name": "MAMADGRAM",
+    "slug": "mamadgram",
+    "scheme": "mamadgram",
+    "version": "1.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "com.mamadgram.app",
+      "permissions": [
+        "RECORD_AUDIO",
+        "CAMERA"
+      ]
+    },
+    "plugins": [
+      "expo-router",
+      "expo-image-picker",
+      "expo-notifications"
+    ]
+  }
+}
